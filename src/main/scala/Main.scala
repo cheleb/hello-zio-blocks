@@ -22,12 +22,13 @@ extension [A](a: A)(using codec: JsonBinaryCodec[A])
 
   val animals = List(medor, felix)
 
-  given codec: JsonBinaryCodec[List[Animal]] = Schema
-    .derived[List[Animal]]
-    .derive(
-      JsonBinaryCodecDeriver.withDiscriminatorKind(
-        DiscriminatorKind.Field("@type")
+  given codecGen[A: Schema: JsonBinaryCodec]: JsonBinaryCodec[List[A]] =
+    Schema
+      .derived[List[A]]
+      .derive(
+        JsonBinaryCodecDeriver.withDiscriminatorKind(
+          DiscriminatorKind.Field("@type")
+        )
       )
-    )
 
   println(animals.asJson)
